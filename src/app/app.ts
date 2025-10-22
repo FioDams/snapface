@@ -1,24 +1,15 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { FaceSnap } from './face-snap/face-snap';
-import { FaceSnap as FaceSnapModel } from './models/face-snap';
+import { RouterOutlet } from '@angular/router';
+import { Header } from "@components/header/header";
 
 @Component({
+  standalone: true,
   selector: 'app-root',
-  imports: [FaceSnap],
+  imports: [Header, RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App implements OnInit {
   protected readonly title = signal('snapface');
-  mySnap!: FaceSnapModel;
-
-  ngOnInit(): void {
-    this.mySnap = new FaceSnapModel(
-      'Archibald',
-      'Mon meilleur ami depuis toujours !',
-      'https://cdn.pixabay.com/photo/2015/05/31/16/03/teddy-bear-792273_1280.jpg',
-      new Date(),
-      5,
-    )
-  }
+  ngOnInit(): void {}
 }
